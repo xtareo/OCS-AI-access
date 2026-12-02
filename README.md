@@ -40,12 +40,12 @@ cp .env.example .env
 > （记事本会自作主张加 `.txt`；把「保存类型」选成「所有文件」）。
 > 在 CMD 里用 `dir .env` 能确认文件是否存在。
 
-然后用记事本或任意编辑器打开 `.env`，至少填写 API Key：
+然后用记事本或任意编辑器打开 `.env`，至少填写 API Key(这里默认是deepseek模型，也可以换成其他的)：
 
 ```ini
-LLM_BASE_URL=https://api.deepseek.com/v1
+LLM_BASE_URL=https://api.deepseek.com/
 LLM_API_KEY=sk-你的密钥
-LLM_MODEL=deepseek-chat
+LLM_MODEL=deepseek-flash
 ```
 
 `.env.example` 里附了 DeepSeek / 通义 / 智谱 / Kimi / 本地 Ollama 等常见服务商的填写参考。
@@ -60,7 +60,7 @@ node server.js
 
 ```
 [20:15:03] INFO  OCS AI 答题中转已启动：http://127.0.0.1:8061
-[20:15:03] INFO  模型：deepseek-chat（https://api.deepseek.com/v1）
+[20:15:03] INFO  模型：deepseek-flash（https://api.deepseek.com/）
 [20:15:03] INFO  题库接口：http://127.0.0.1:8061/search
 ```
 
