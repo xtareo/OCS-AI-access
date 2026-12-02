@@ -134,46 +134,6 @@ curl http://127.0.0.1:8061/health
 ```
 否则任何人拿到地址都能消耗你的额度。
 
----
-
-## 测试
-
-```bash
-cd test
-
-# 抽取 ocsjs-4.0 的真实匹配算法到沙箱（首次运行或源码更新后）
-node build-ocs-sandbox.cjs
-
-# 端到端测试：中转 -> 假大模型 -> OCS 真实匹配算法
-node run-tests.js
-
-# 对照实验：模型原始输出 vs 经中转归一化
-node compare-raw-vs-relay.js
-
-# 多选题「全选」问题复现（含用户反馈的真实题目）
-node repro-multiple.js
-
-# 多选题否定语境识别回归测试
-node regress-multiple.js
-```
-
-`run-tests.js` 覆盖 19 项：单选/多选/判断/填空各题型、选项前缀、markdown 包裹、
-夹带解释、推理模型 `reasoning_content`、鉴权、`extra_data.ai` 标记等。
-
-`regress-multiple.js` 覆盖 7 项多选题场景：无数量提示的解释性长句、正确答案在第二句、
-否定语境只作用于个别选项、选项互为子串、英文选项、等等。
-
-**测试的可信度**：`build-ocs-sandbox.cjs` 会从 `../ocsjs-4.0` 复制**真实的**匹配算法源码，
-仅机械地改写导入语句（补 `.ts` 扩展名、把纯类型符号拆成 `import type`），
-算法逻辑一行未改。因此测试断言的是 OCS 的真实行为，而不是重写的近似实现。
-
-依赖：`string-similarity`（OCS 的相似度匹配依赖它）。
-```
-npm install string-similarity@4.0.4 @types/string-similarity@4.0.0 --no-save
-```
-
----
-
 ## 已知限制
 
 1. **填空题的"空位数"是推断的**。OCS 传给题库的 `options` 是各填空框 innerText 的拼接，
