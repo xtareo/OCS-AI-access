@@ -18,21 +18,21 @@ OCS 脚本 ──POST /search──> 本服务 ──/chat/completions──> �
 **Windows（CMD）** —— 注意 `cp` 是 Linux 命令，Windows 上没有，会报「不是内部或外部命令」：
 
 ```cmd
-cd ai-relay
+cd 你这个项目的文件夹里
 copy .env.example .env
 ```
 
 **Windows（PowerShell）**：
 
 ```powershell
-cd ai-relay
+cd 你这个项目的文件夹里
 Copy-Item .env.example .env
 ```
 
 **macOS / Linux / Git Bash**：
 
 ```bash
-cd ai-relay
+cd 你这个项目的文件夹里
 cp .env.example .env
 ```
 
